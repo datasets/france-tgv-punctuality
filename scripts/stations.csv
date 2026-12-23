@@ -1,0 +1,60 @@
+source_name,station,country,iso2
+AIX EN PROVENCE TGV,Aix-en-Provence TGV,France,FR
+ANGERS SAINT LAUD,Angers Saint-Laud,France,FR
+ANGOULEME,Angoulême,France,FR
+ANNECY,Annecy,France,FR
+ARRAS,Arras,France,FR
+AVIGNON TGV,Avignon TGV,France,FR
+BARCELONA,Barcelona,Spain,ES
+BELLEGARDE (AIN),Bellegarde,France,FR
+BESANCON FRANCHE COMTE TGV,Besançon Franche-Comté TGV,France,FR
+BORDEAUX ST JEAN,Bordeaux Saint-Jean,France,FR
+BREST,Brest,France,FR
+CHAMBERY CHALLES LES EAUX,Chambéry Challes-les-Eaux,France,FR
+DIJON VILLE,Dijon Ville,France,FR
+DOUAI,Douai,France,FR
+DUNKERQUE,Dunkirk,France,FR
+FRANCFORT,Frankfurt,Germany,DE
+GENEVE,Geneva,Switzerland,CH
+GRENOBLE,Grenoble,France,FR
+ITALIE,Italy,Italy,IT
+LA ROCHELLE VILLE,La Rochelle Ville,France,FR
+LAUSANNE,Lausanne,Switzerland,CH
+LAVAL,Laval,France,FR
+LE CREUSOT MONTCEAU MONTCHANIN,Le Creusot Montceau Montchanin TGV,France,FR
+LE MANS,Le Mans,France,FR
+LILLE,Lille,France,FR
+LYON PART DIEU,Lyon Part-Dieu,France,FR
+MACON LOCHE,Mâcon Loché TGV,France,FR
+MADRID,Madrid,Spain,ES
+MARNE LA VALLEE,Marne-la-Vallée,France,FR
+MARSEILLE ST CHARLES,Marseille Saint-Charles,France,FR
+METZ,Metz,France,FR
+MONTPELLIER,Montpellier,France,FR
+MULHOUSE VILLE,Mulhouse Ville,France,FR
+NANCY,Nancy,France,FR
+NANTES,Nantes,France,FR
+NICE VILLE,Nice Ville,France,FR
+NIMES,Nîmes,France,FR
+PARIS EST,Paris Gare de l'Est,France,FR
+PARIS LYON,Paris Gare de Lyon,France,FR
+PARIS MONTPARNASSE,Paris Gare Montparnasse,France,FR
+PARIS NORD,Paris Gare du Nord,France,FR
+PARIS VAUGIRARD,Paris Vaugirard,France,FR
+PERPIGNAN,Perpignan,France,FR
+POITIERS,Poitiers,France,FR
+QUIMPER,Quimper,France,FR
+REIMS,Reims,France,FR
+RENNES,Rennes,France,FR
+SAINT ETIENNE CHATEAUCREUX,Saint-Étienne Châteaucreux,France,FR
+ST MALO,Saint-Malo,France,FR
+ST PIERRE DES CORPS,Saint-Pierre-des-Corps,France,FR
+STRASBOURG,Strasbourg,France,FR
+STUTTGART,Stuttgart,Germany,DE
+TOULON,Toulon,France,FR
+TOULOUSE MATABIAU,Toulouse Matabiau,France,FR
+TOURCOING,Tourcoing,France,FR
+TOURS,Tours,France,FR
+VALENCE ALIXAN TGV,Valence TGV,France,FR
+VANNES,Vannes,France,FR
+ZURICH,Zurich,Switzerland,CH

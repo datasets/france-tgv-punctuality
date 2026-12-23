@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "routes.csv",
+      "url": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/regularite-mensuelle-tgv-aqst/exports/csv?select=date%2Cservice%2Cgare_depart%2Cgare_arrivee%2Cduree_moyenne%2Cnb_train_prevu%2Cnb_annulation%2Cnb_train_depart_retard%2Cnb_train_retard_arrivee%2Cretard_moyen_arrivee%2Cretard_moyen_tous_trains_arrivee%2Cnb_train_retard_sup_15%2Cnb_train_retard_sup_30%2Cnb_train_retard_sup_60%2Cprct_cause_externe%2Cprct_cause_infra%2Cprct_cause_gestion_trafic%2Cprct_cause_materiel_roulant%2Cprct_cause_gestion_gare%2Cprct_cause_prise_en_charge_voyageurs&order_by=date%2Cgare_depart%2Cgare_arrivee%2Cservice&delimiter=%2C",
+      "bytes": 1997637,
+      "sha256": "c4be37e99eb166617c2aa22002d86c2cb559245d19d9adc022f9111f8424b211",
+      "modified": "2026-10-02T10:10:31+00:00",
+      "license": "Open Database License (ODbL)",
+      "licenseUrl": "https://data.sncf.com/pages/cgu/A1#A1"
+    },
+    {
+      "name": "national.csv",
+      "url": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/reglarite-mensuelle-tgv-nationale/exports/csv?select=date%2Cregularite_composite%2Cponctualite_origine&order_by=date&delimiter=%2C",
+      "bytes": 5076,
+      "sha256": "eeac8d0b1fb87ccf18115f5b50b0c4d294c053ac4d12de5b8f99dbe2686d58ea",
+      "modified": "2026-10-02T10:03:46+00:00",
+      "license": "Open Database License (ODbL)",
+      "licenseUrl": "https://data.sncf.com/pages/cgu/A1#A1"
+    },
+    {
+      "name": "lines.csv",
+      "url": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/regularite-mensuelle-tgv-axes/exports/csv?select=date%2Caxe%2Cregularite_composite%2Cponctualite_origine&order_by=date%2Caxe&delimiter=%2C",
+      "bytes": 34510,
+      "sha256": "4d36d6b1ee4b86b5837531db7fe8061f142913d9e47821080e210cae4f6a013d",
+      "modified": "2026-10-02T10:06:13+00:00",
+      "license": "Open Database License (ODbL)",
+      "licenseUrl": "https://data.sncf.com/pages/cgu/A1#A1"
+    }
+  ]
+}

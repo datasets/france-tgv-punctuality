@@ -1,0 +1,1148 @@
+{
+  "name": "france-tgv-punctuality",
+  "title": "TGV Punctuality by Route",
+  "description": "How often France's high-speed trains run late, by route and month, and why. One in six TGVs arrived late in January–September 2026, the most for those months since SNCF's figures begin in 2015.",
+  "keywords": [
+    "tgv punctuality",
+    "tgv delays by route",
+    "french train delays",
+    "sncf punctuality data",
+    "sncf open data",
+    "train delay causes",
+    "high-speed rail punctuality",
+    "paris stuttgart train delays"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://data.sncf.com/pages/licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SNCF Voyageurs and AQST, Monthly TGV punctuality by route",
+      "path": "https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-aqst/"
+    },
+    {
+      "title": "SNCF Voyageurs, Monthly TGV punctuality, whole network",
+      "path": "https://ressources.data.sncf.com/explore/dataset/reglarite-mensuelle-tgv-nationale/"
+    },
+    {
+      "title": "SNCF Voyageurs, Monthly TGV punctuality by group of lines",
+      "path": "https://ressources.data.sncf.com/explore/dataset/regularite-mensuelle-tgv-axes/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 300,
+    "gate": {
+      "minRows": 84,
+      "key": [
+        "group",
+        "year"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/network-monthly.csv": {
+          "minRows": 976,
+          "key": [
+            "group",
+            "month"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "data/routes.csv": {
+          "minRows": 12865,
+          "key": [
+            "from",
+            "to",
+            "month"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "data/route-summary.csv": {
+          "minRows": 110,
+          "key": [
+            "from",
+            "to"
+          ],
+          "dateField": "last_month"
+        },
+        "data/stations.csv": {
+          "minRows": 59,
+          "key": "station",
+          "dateField": ""
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/network-yearly.csv",
+      "name": "network-yearly",
+      "title": "Share of TGVs arriving late by year, all trains and by group of lines",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "group",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "All TGVs, or one of SNCF's six groups: Atlantic, East, North and South-East (by Paris terminus), International, and Ouigo (the low-cost trains).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All TGVs",
+                "Atlantic",
+                "East",
+                "North",
+                "South-East",
+                "International",
+                "Ouigo"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "months",
+            "type": "integer",
+            "description": "Months with a figure. Fewer than 12 means a part-year: compare it using late_pct_jan_sep.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "late_pct",
+            "type": "number",
+            "description": "Trains arriving late, percent of trains that ran, averaged over the year's months. Late means 5 minutes or more on trips under 1h30, 10 on trips of 1h30 to 3h, 15 on longer ones.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_pct_jan_sep",
+            "type": "number",
+            "description": "The same for January to September only, so that every year can be compared. Blank unless all nine months have a figure.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_departures_pct",
+            "type": "number",
+            "description": "Trains leaving their first station a minute or more late, percent, averaged over the year's months.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/network-monthly.csv",
+      "name": "network-monthly",
+      "title": "Share of TGVs arriving late by month, all trains and by group of lines",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "group",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "All TGVs, or one of SNCF's six groups: Atlantic, East, North and South-East (by Paris terminus), International, and Ouigo (the low-cost trains).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All TGVs",
+                "Atlantic",
+                "East",
+                "North",
+                "South-East",
+                "International",
+                "Ouigo"
+              ]
+            }
+          },
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "late_pct",
+            "type": "number",
+            "description": "Trains arriving late at the end of the line, percent of trains that ran. Late means 5 minutes or more on trips under 1h30, 10 on trips of 1h30 to 3h, 15 on longer ones. Blank for Ouigo in April 2020, when none ran.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_departures_pct",
+            "type": "number",
+            "description": "Trains leaving their first station a minute or more late, percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/route-summary.csv",
+      "name": "route-summary",
+      "title": "The latest twelve months for each TGV route",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "from",
+          "to"
+        ],
+        "fields": [
+          {
+            "name": "from",
+            "type": "string",
+            "description": "Departure station. SNCF names no station for Italy, only the country.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "description": "Arrival station. SNCF names no station for Italy, only the country.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "from_country",
+            "type": "string",
+            "description": "Country of the departure station."
+          },
+          {
+            "name": "to_country",
+            "type": "string",
+            "description": "Country of the arrival station."
+          },
+          {
+            "name": "first_month",
+            "type": "yearmonth",
+            "description": "First of the twelve months covered, YYYY-MM."
+          },
+          {
+            "name": "last_month",
+            "type": "yearmonth",
+            "description": "Last of the twelve months covered, YYYY-MM."
+          },
+          {
+            "name": "months_with_trains",
+            "type": "integer",
+            "description": "How many of the twelve months had trains.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "trains_run",
+            "type": "integer",
+            "description": "Trains that ran, after cancellations.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "trains_late",
+            "type": "integer",
+            "description": "Trains that arrived late. Late means more than 5 minutes on trips up to 1h30, more than 10 on trips of 1h30 to 3h, more than 15 on longer ones.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "late_pct",
+            "type": "number",
+            "description": "Trains arriving late, percent of trains that ran.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_pct_year_before",
+            "type": "number",
+            "description": "The same for the twelve months before. Blank if the route did not run in all of them.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_over_15_min_pct",
+            "type": "number",
+            "description": "Trains arriving more than 15 minutes late, percent of trains that ran. One limit for every route, so use this to compare short routes with long ones.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_over_60_min_pct",
+            "type": "number",
+            "description": "Trains arriving more than an hour late, percent of trains that ran.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cancelled_pct",
+            "type": "number",
+            "description": "Trains cancelled, percent of trains planned.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_external_pct",
+            "type": "number",
+            "description": "Share of late trains put down to causes SNCF calls external: weather, obstacles, suspicious packages, vandalism, strikes and so on, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_track_pct",
+            "type": "number",
+            "description": "Share of late trains put down to the railway infrastructure, such as maintenance and works, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_traffic_pct",
+            "type": "number",
+            "description": "Share of late trains put down to traffic management, including knock-on effects between networks, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_train_fault_pct",
+            "type": "number",
+            "description": "Share of late trains put down to faults with the train itself, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_station_pct",
+            "type": "number",
+            "description": "Share of late trains put down to station operations and turning trains round, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_passengers_pct",
+            "type": "number",
+            "description": "Share of late trains put down to passengers: crowding, help for disabled travellers, connections, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/routes.csv",
+      "name": "routes",
+      "title": "Trains run, late trains, delays and causes by TGV route and month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "from",
+          "to",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "from",
+            "type": "string",
+            "description": "Departure station. SNCF names no station for Italy, only the country.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "description": "Arrival station. SNCF names no station for Italy, only the country.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, YYYY-MM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "from_iso2",
+            "type": "string",
+            "description": "Two-letter ISO code of the departure country."
+          },
+          {
+            "name": "to_iso2",
+            "type": "string",
+            "description": "Two-letter ISO code of the arrival country."
+          },
+          {
+            "name": "scheduled_minutes",
+            "type": "integer",
+            "description": "Average planned journey time, minutes. Blank where SNCF's figure is under 0.8 or over 1.4 times the route's usual time."
+          },
+          {
+            "name": "trains_planned",
+            "type": "integer",
+            "description": "Trains planned.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "trains_cancelled",
+            "type": "integer",
+            "description": "Trains cancelled.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "trains_run",
+            "type": "integer",
+            "description": "Trains planned less trains cancelled, never below zero.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "trains_late",
+            "type": "integer",
+            "description": "Trains that arrived late. Late means more than 5 minutes on trips up to 1h30, more than 10 on trips of 1h30 to 3h, more than 15 on longer ones.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "late_pct",
+            "type": "number",
+            "description": "Trains arriving late, percent of trains that ran.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "late_over_15_min",
+            "type": "integer",
+            "description": "Trains more than 15 minutes late. Blank where SNCF's count can't be right.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "late_over_30_min",
+            "type": "integer",
+            "description": "Trains more than 30 minutes late. Blank for January to March 2025, when SNCF's counts are wrong.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "late_over_60_min",
+            "type": "integer",
+            "description": "Trains more than 60 minutes late. Blank for January to March 2025, when SNCF's counts are wrong.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "average_delay_late_trains",
+            "type": "number",
+            "description": "Average delay on arrival of the trains counted as late, minutes."
+          },
+          {
+            "name": "average_delay_all_trains",
+            "type": "number",
+            "description": "Average delay on arrival of all trains that ran, minutes. Below zero when trains were early on average."
+          },
+          {
+            "name": "trains_departing_late",
+            "type": "integer",
+            "description": "Trains that left late.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cause_external_pct",
+            "type": "number",
+            "description": "Share of late trains put down to causes SNCF calls external: weather, obstacles, suspicious packages, vandalism, strikes and so on, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_track_pct",
+            "type": "number",
+            "description": "Share of late trains put down to the railway infrastructure, such as maintenance and works, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_traffic_pct",
+            "type": "number",
+            "description": "Share of late trains put down to traffic management, including knock-on effects between networks, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_train_fault_pct",
+            "type": "number",
+            "description": "Share of late trains put down to faults with the train itself, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_station_pct",
+            "type": "number",
+            "description": "Share of late trains put down to station operations and turning trains round, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cause_passengers_pct",
+            "type": "number",
+            "description": "Share of late trains put down to passengers: crowding, help for disabled travellers, connections, percent. Blank where no train was late or SNCF gives no causes.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Why some values are blank, in plain words: no trains ran, no causes given, or a figure withheld because it can't be right."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/stations.csv",
+      "name": "stations",
+      "title": "Station names and countries",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "station"
+        ],
+        "fields": [
+          {
+            "name": "station",
+            "type": "string",
+            "description": "Station name as used in this dataset. Italy stands for all stations there.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "iso2",
+            "type": "string",
+            "description": "Two-letter ISO country code."
+          },
+          {
+            "name": "source_name",
+            "type": "string",
+            "description": "Name in SNCF's file."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "network-by-year",
+      "title": "One in six French TGVs ran late in January–September 2026, up from one in ten in 2015",
+      "description": "Share of trains arriving late in the first nine months of each year, averaged over the months. 2026 is the worst of the twelve years at 17%, ahead of 13% in 2025; the best was 9% in 2021. Late means 5, 10 or 15 minutes behind, depending on the length of the trip. Cancelled trains are not counted.",
+      "resources": [
+        "network-yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.group === 'All TGVs' && isValid(datum.late_pct_jan_sep) && datum.late_pct_jan_sep !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.late_pct_jan_sep)",
+            "as": "v"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "ymax"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Trains arriving late, January to September (%)",
+            "axis": {
+              "grid": false,
+              "tickCount": 5
+            },
+            "scale": {
+              "zero": true
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.y === datum.ymax",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "y",
+                  "title": "January to September",
+                  "type": "ordinal"
+                },
+                {
+                  "field": "v",
+                  "title": "Trains arriving late (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "worst-routes",
+      "title": "In the year to September 2026, 58% of Paris to Stuttgart trains arrived late, the worst TGV route",
+      "description": "The twelve TGV routes with the largest share of late arrivals, October 2025 to September 2026, by direction. Paris to Stuttgart is far ahead; coming back it is 23%. Second is Italy to Paris at 37%, then Mâcon to Paris at 34%. The limit for being late rises with the length of the trip; at 15 minutes for all 121 routes, Stuttgart is still worst.",
+      "resources": [
+        "route-summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 24
+        },
+        "transform": [
+          {
+            "calculate": "replace(replace(replace(replace(replace(datum.from, /^Paris .*/, 'Paris'), ' Ville', ''), / (Loché )?TGV$/, ''), / (Saint-Charles|Part-Dieu|Challes-les-Eaux|Franche-Comté)$/, ''), 'Marne-la-Vallée', 'Marne-la-Vallée') + ' to ' + replace(replace(replace(replace(replace(datum.to, /^Paris .*/, 'Paris'), ' Ville', ''), / (Loché )?TGV$/, ''), / (Saint-Charles|Part-Dieu|Challes-les-Eaux|Franche-Comté)$/, ''), 'Marne-la-Vallée', 'Marne-la-Vallée')",
+            "as": "route"
+          },
+          {
+            "filter": "isValid(datum.late_pct) && datum.late_pct !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.late_pct)) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.route",
+            "as": "lab"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 12"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 260,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Trains arriving late (%)",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 65
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "Paris to Stuttgart"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Route"
+                },
+                {
+                  "field": "v",
+                  "title": "Trains arriving late (%)",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.v < 0 ? 'right' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.v < 0 ? -5 : 5"
+              },
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eastern-lines",
+      "title": "Late arrivals on France's eastern TGV lines have almost tripled since 2015, from 6% to 17%",
+      "description": "Share of trains arriving late in January to September of each year. The eastern lines, mostly from Paris to Reims, Nancy, Metz and Strasbourg, were once well ahead of the rest: 6% late in 2015 against 10% for all TGVs. In 2026 both stand at 17%. SNCF's international trains are now the least punctual, at 24%.",
+      "resources": [
+        "network-yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "group",
+              "oneOf": [
+                "International",
+                "All TGVs",
+                "East"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.late_pct_jan_sep) && datum.late_pct_jan_sep !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.late_pct_jan_sep) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.group === 'International' ? 'International' : datum.group === 'All TGVs' ? 'All TGVs' : datum.group === 'East' ? 'East' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'International' ? 0 : datum.lab === 'All TGVs' ? -9 : datum.lab === 'East' ? 9 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Trains arriving late, January to September (%)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "International",
+                    "All TGVs",
+                    "East"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Trains"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Trains arriving late, January to September (%)",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Trains arriving late, January to September (%)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "International",
+                    "All TGVs",
+                    "East"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Trains arriving late, January to September (%)",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "International",
+                    "All TGVs",
+                    "East"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

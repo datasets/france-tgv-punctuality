@@ -1,0 +1,60 @@
+station,country,iso2,source_name
+Aix-en-Provence TGV,France,FR,AIX EN PROVENCE TGV
+Angers Saint-Laud,France,FR,ANGERS SAINT LAUD
+Angoulême,France,FR,ANGOULEME
+Annecy,France,FR,ANNECY
+Arras,France,FR,ARRAS
+Avignon TGV,France,FR,AVIGNON TGV
+Barcelona,Spain,ES,BARCELONA
+Bellegarde,France,FR,BELLEGARDE (AIN)
+Besançon Franche-Comté TGV,France,FR,BESANCON FRANCHE COMTE TGV
+Bordeaux Saint-Jean,France,FR,BORDEAUX ST JEAN
+Brest,France,FR,BREST
+Chambéry Challes-les-Eaux,France,FR,CHAMBERY CHALLES LES EAUX
+Dijon Ville,France,FR,DIJON VILLE
+Douai,France,FR,DOUAI
+Dunkirk,France,FR,DUNKERQUE
+Frankfurt,Germany,DE,FRANCFORT
+Geneva,Switzerland,CH,GENEVE
+Grenoble,France,FR,GRENOBLE
+Italy,Italy,IT,ITALIE
+La Rochelle Ville,France,FR,LA ROCHELLE VILLE
+Lausanne,Switzerland,CH,LAUSANNE
+Laval,France,FR,LAVAL
+Le Creusot Montceau Montchanin TGV,France,FR,LE CREUSOT MONTCEAU MONTCHANIN
+Le Mans,France,FR,LE MANS
+Lille,France,FR,LILLE
+Lyon Part-Dieu,France,FR,LYON PART DIEU
+Madrid,Spain,ES,MADRID
+Marne-la-Vallée,France,FR,MARNE LA VALLEE
+Marseille Saint-Charles,France,FR,MARSEILLE ST CHARLES
+Metz,France,FR,METZ
+Montpellier,France,FR,MONTPELLIER
+Mulhouse Ville,France,FR,MULHOUSE VILLE
+Mâcon Loché TGV,France,FR,MACON LOCHE
+Nancy,France,FR,NANCY
+Nantes,France,FR,NANTES
+Nice Ville,France,FR,NICE VILLE
+Nîmes,France,FR,NIMES
+Paris Gare Montparnasse,France,FR,PARIS MONTPARNASSE
+Paris Gare de Lyon,France,FR,PARIS LYON
+Paris Gare de l'Est,France,FR,PARIS EST
+Paris Gare du Nord,France,FR,PARIS NORD
+Paris Vaugirard,France,FR,PARIS VAUGIRARD
+Perpignan,France,FR,PERPIGNAN
+Poitiers,France,FR,POITIERS
+Quimper,France,FR,QUIMPER
+Reims,France,FR,REIMS
+Rennes,France,FR,RENNES
+Saint-Malo,France,FR,ST MALO
+Saint-Pierre-des-Corps,France,FR,ST PIERRE DES CORPS
+Saint-Étienne Châteaucreux,France,FR,SAINT ETIENNE CHATEAUCREUX
+Strasbourg,France,FR,STRASBOURG
+Stuttgart,Germany,DE,STUTTGART
+Toulon,France,FR,TOULON
+Toulouse Matabiau,France,FR,TOULOUSE MATABIAU
+Tourcoing,France,FR,TOURCOING
+Tours,France,FR,TOURS
+Valence TGV,France,FR,VALENCE ALIXAN TGV
+Vannes,France,FR,VANNES
+Zurich,Switzerland,CH,ZURICH
